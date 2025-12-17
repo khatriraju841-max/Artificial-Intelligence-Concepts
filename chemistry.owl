@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://test.org/chemistry#"
+     xml:base="http://test.org/chemistry"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+     
+<owl:Ontology rdf:about="http://test.org/chemistry"/>
+
+<!-- Classes -->
+<owl:Class rdf:about="#Atom"/>
+<owl:Class rdf:about="#Molecule"/>
+<owl:Class rdf:about="#Proton"/>
+
+<!-- Data Properties -->
+<owl:DatatypeProperty rdf:about="#hasName"/>
+<owl:DatatypeProperty rdf:about="#hasSymbol"/>
+<owl:DatatypeProperty rdf:about="#atomCount"/>
+
+<!-- Object Properties -->
+<owl:ObjectProperty rdf:about="#hasProton"/>
+<owl:ObjectProperty rdf:about="#isPartOf"/>
+
+<!-- Individuals -->
+<Atom rdf:about="#Hydrogen">
+    <hasName>Hydrogen</hasName>
+    <hasSymbol>H</hasSymbol>
+    <hasProton rdf:resource="#Proton1"/>
+</Atom>
+
+<Atom rdf:about="#Oxygen">
+    <hasName>Oxygen</hasName>
+    <hasSymbol>O</hasSymbol>
+    <hasProton rdf:resource="#Proton8"/>
+</Atom>
+
+<Proton rdf:about="#Proton1"/>
+<Proton rdf:about="#Proton8"/>
+
+<Molecule rdf:about="#Water">
+    <hasName>Water</hasName>
+    <atomCount rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3</atomCount>
+    <isPartOf rdf:resource="#Hydrogen"/>
+    <isPartOf rdf:resource="#Hydrogen"/>
+    <isPartOf rdf:resource="#Oxygen"/>
+</Molecule>
+
+<Molecule rdf:about="#CarbonDioxide">
+    <hasName>Carbon Dioxide</hasName>
+    <atomCount rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3</atomCount>
+    <isPartOf rdf:resource="#Carbon"/>
+    <isPartOf rdf:resource="#Oxygen"/>
+    <isPartOf rdf:resource="#Oxygen"/>
+</Molecule>
+
+<Atom rdf:about="#Carbon">
+    <hasName>Carbon</hasName>
+    <hasSymbol>C</hasSymbol>
+    <hasProton rdf:resource="#Proton6"/>
+</Atom>
+
+<Proton rdf:about="#Proton6"/>
+
+</rdf:RDF>
